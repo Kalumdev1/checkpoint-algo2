@@ -1,0 +1,28 @@
+Procédure dot_product(v1 : tableau de réel, v2 : tableau de réel, ps : réel par référence)
+Début
+    ps <- 0
+    Pour i de 0 à longueur(v1)-1 Faire
+        ps <- ps + v1[i] * v2[i]
+    FinPour
+FinProcédure
+
+Algorithme VecteursOrthogonaux
+Entrées :
+    Vecteurs1 : tableau de vecteurs
+    Vecteurs2 : tableau de vecteurs
+    n : entier (nombre de paires)
+Sortie :
+    Affichage de l'orthogonalité
+
+Début
+    Pour k de 0 à n-1 Faire
+        ps <- 0  // variable pour stocker le produit scalaire
+        Appeler dot_product(Vecteurs1[k], Vecteurs2[k], ps)
+        
+        Si ps = 0 Alors
+            Afficher "Vecteurs ", k+1, " sont orthogonaux"
+        Sinon
+            Afficher "Vecteurs ", k+1, " ne sont pas orthogonaux"
+        FinSi
+    FinPour
+Fin

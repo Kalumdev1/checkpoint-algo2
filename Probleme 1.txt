@@ -1,0 +1,40 @@
+Algorithme SommeDistincte
+Entrées :
+    Ensemble1 : tableau d'entiers
+    Ensemble2 : tableau d'entiers
+Sortie :
+    somme : entier
+
+Début
+    somme <- 0
+
+    // Ajouter les éléments de Ensemble1 qui ne sont pas dans Ensemble2
+    Pour i de 0 à longueur(Ensemble1)-1 Faire
+        trouve <- Faux
+        Pour j de 0 à longueur(Ensemble2)-1 Faire
+            Si Ensemble1[i] = Ensemble2[j] Alors
+                trouve <- Vrai
+                Sortir de la boucle
+            FinSi
+        FinPour
+        Si trouve = Faux Alors
+            somme <- somme + Ensemble1[i]
+        FinSi
+    FinPour
+
+    // Ajouter les éléments de Ensemble2 qui ne sont pas dans Ensemble1
+    Pour i de 0 à longueur(Ensemble2)-1 Faire
+        trouve <- Faux
+        Pour j de 0 à longueur(Ensemble1)-1 Faire
+            Si Ensemble2[i] = Ensemble1[j] Alors
+                trouve <- Vrai
+                Sortir de la boucle
+            FinSi
+        FinPour
+        Si trouve = Faux Alors
+            somme <- somme + Ensemble2[i]
+        FinSi
+    FinPour
+
+    Retourner somme
+Fin
